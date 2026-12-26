@@ -1,0 +1,363 @@
+@import "@fontsource/golos-text/400.css";
+@import "@fontsource/golos-text/500.css";
+@import "@fontsource/golos-text/600.css";
+@import "@fontsource/golos-text/700.css";
+@import "tailwindcss";
+
+:root {
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --surface-raised: #eef1f0;
+  --surface-sunken: #e5e9e7;
+  --dark-surface: #181a19;
+  --dark-surface-2: #222523;
+  --ink: #181a19;
+  --ink-secondary: #434946;
+  --ink-muted: #606663;
+  --line: rgba(24, 26, 25, 0.09);
+  --line-strong: rgba(24, 26, 25, 0.16);
+  --brand: #00bb1c;
+  --brand-hover: #009c17;
+  --brand-deep: #007a14;
+  --brand-soft: rgba(0, 187, 28, 0.09);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.08);
+  --warning: #9a5b04;
+  --warning-soft: rgba(154, 91, 4, 0.1);
+  --info: #1d4ed8;
+  --info-soft: rgba(29, 78, 216, 0.09);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --text-section: clamp(1.375rem, 2.2vw, 1.75rem);
+  --text-body: 0.9375rem;
+  --text-sm: 0.8125rem;
+}
+
+@layer base {
+  html {
+    font-family: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.octagon-clip {
+  clip-path: polygon(29% 0%, 71% 0%, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0% 71%, 0% 29%);
+}
+
+/* Smooth overlapped panel crossfade to prevent layout jerk */
+.crossfade-grid {
+  display: grid;
+}
+.crossfade-grid > * {
+  grid-area: 1 / 1;
+  transition: opacity 260ms var(--ease), transform 260ms var(--ease), visibility 260ms var(--ease);
+}
+.crossfade-panel-active {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+.crossfade-panel-hidden {
+  opacity: 0;
+  transform: translateY(8px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ui-btn {
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 130ms var(--ease), opacity 160ms var(--ease);
+}
+.ui-btn:active {
+  transform: scale(0.975);
+}
+
+.ui-card {
+  transition: border-color 200ms var(--ease), box-shadow 220ms var(--ease), transform 220ms var(--ease);
+}
+
+.ui-card-img {
+  transition: transform 360ms var(--ease);
+}
+
+@media (hover: hover) {
+  .ui-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 12px 28px rgba(24, 26, 25, 0.07);
+    transform: translateY(-2px);
+  }
+  .ui-card:hover .ui-card-img {
+    transform: scale(1.035);
+  }
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--brand-deep);
+  outline-offset: 2px;
+}
+
+/* Scrollbar helpers */
+.thin-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(24, 26, 25, 0.18);
+  border-radius: 999px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area padding for fixed mobile bottom navigation */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* ================= Animations & Keyframes ================= */
+
+@keyframes routeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.route-enter {
+  animation: routeEnter 320ms var(--ease) both;
+}
+
+@keyframes topProgressSweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.top-progress-bar {
+  transform-origin: left center;
+  animation: topProgressSweep 420ms var(--ease) forwards;
+}
+
+@keyframes loaderLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.loader-line-fill {
+  transform-origin: left center;
+  animation: loaderLine 580ms var(--ease) forwards;
+}
+
+@keyframes loaderMarkSettle {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) rotate(-22deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.loader-mark {
+  animation: loaderMarkSettle 460ms var(--ease) both;
+}
+
+@keyframes heroSlideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-fill {
+  transform-origin: left center;
+  animation: heroSlideProgress 6000ms linear forwards;
+}
+
+@keyframes heroImageSettle {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-image-active {
+  animation: heroImageSettle 900ms var(--ease) both;
+}
+
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.backdrop-enter {
+  animation: fadeInBackdrop 200ms var(--ease) both;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-enter {
+  animation: modalPop 260ms var(--ease) both;
+}
+
+@keyframes drawerLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.drawer-left-enter {
+  animation: drawerLeft 280ms var(--ease) both;
+}
+
+@keyframes slideUpBar {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bar-enter {
+  animation: slideUpBar 260ms var(--ease) both;
+}
+
+@keyframes menuDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.megamenu-enter {
+  animation: menuDrop 220ms var(--ease) both;
+}
+
+/* Scroll reveal helper (starts hidden only when observer class attached) */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 480ms var(--ease), transform 480ms var(--ease);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Product grid tab switch shimmer */
+@keyframes cardArrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-arrive {
+  animation: cardArrive 360ms var(--ease) both;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toastIn 220ms var(--ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-init {
+    opacity: 1;
+    transform: none;
+  }
+}
