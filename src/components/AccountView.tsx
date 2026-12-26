@@ -21,6 +21,7 @@ import { useStore } from '../context/StoreContext';
 import type { AccountTab, OrderStatus, ServiceRequest } from '../types';
 import { downloadOrderDocument, formatRub } from '../utils/format';
 import { ProductCard } from './ProductCard';
+import { SelectMenu } from './SelectMenu';
 
 const STATUS_LABELS: Record<OrderStatus, { label: string; cls: string }> = {
   new: { label: 'Новый', cls: 'bg-[var(--surface-raised)] text-[var(--ink)]' },
@@ -700,16 +701,19 @@ export function AccountView() {
                   </div>
                   <div>
                     <label className="mb-1 block text-[13px] text-[var(--ink-secondary)]">Тип обращения</label>
-                    <select
+                    <SelectMenu
                       value={srType}
-                      onChange={(e) => setSrType(e.target.value as ServiceRequest['issueType'])}
-                      className="h-10 w-full rounded-lg border border-[var(--line-strong)] bg-white px-3 text-[14px]"
-                    >
-                      <option value="Плановое ТО">Плановое ТО</option>
-                      <option value="Гарантийный ремонт">Гарантийный ремонт</option>
-                      <option value="Постгарантийный ремонт">Постгарантийный ремонт</option>
-                      <option value="Заказ запчасти">Заказ запчасти</option>
-                    </select>
+                      onChange={(v) => setSrType(v as ServiceRequest['issueType'])}
+                      ariaLabel="Тип обращения"
+                      fullWidth
+                      heightClass="h-10"
+                      options={[
+                        { value: 'Плановое ТО', label: 'Плановое ТО' },
+                        { value: 'Гарантийный ремонт', label: 'Гарантийный ремонт' },
+                        { value: 'Постгарантийный ремонт', label: 'Постгарантийный ремонт' },
+                        { value: 'Заказ запчасти', label: 'Заказ запчасти' },
+                      ]}
+                    />
                   </div>
                   <div className="sm:col-span-2">
                     <label className="mb-1 block text-[13px] text-[var(--ink-secondary)]">Описание неисправности или задачи</label>

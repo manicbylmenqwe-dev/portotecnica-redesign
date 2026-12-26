@@ -206,13 +206,13 @@ export function Header() {
         <button
           type="button"
           onClick={() => navigate('home')}
-          className="shrink-0 text-left"
+          className="inline-flex h-10 shrink-0 items-center text-left"
           aria-label="portotecnica.su: на главную"
         >
-          <span className="hidden sm:inline-flex">
+          <span className="hidden items-center sm:inline-flex">
             <BrandMark />
           </span>
-          <span className="inline-flex sm:hidden">
+          <span className="inline-flex items-center sm:hidden">
             <BrandMark compact />
           </span>
         </button>

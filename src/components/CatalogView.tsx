@@ -6,6 +6,7 @@ import { PRODUCTS } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import { pluralRu } from '../utils/format';
 import { ProductCard } from './ProductCard';
+import { SelectMenu } from './SelectMenu';
 
 export function CatalogView() {
   const { filters, setFilters, resetFilters, searchQuery, navigate, showToast } = useStore();
@@ -516,23 +517,23 @@ export function CatalogView() {
                     <SlidersHorizontal className="h-4 w-4" strokeWidth={1.6} />
                     Фильтры
                   </button>
-                  <label className="flex min-w-0 items-center gap-2 text-[13px] text-[var(--ink-muted)]">
+                  <div className="flex min-w-0 items-center gap-2 text-[13px] text-[var(--ink-muted)]">
                     <span className="hidden sm:inline">Сортировка:</span>
-                    <select
+                    <SelectMenu
                       value={filters.sortBy}
-                      onChange={(e) =>
-                        setFilters({ sortBy: e.target.value as typeof filters.sortBy })
+                      ariaLabel="Сортировка товаров"
+                      onChange={(v) =>
+                        setFilters({ sortBy: v as typeof filters.sortBy })
                       }
-                      aria-label="Сортировка товаров"
-                      className="h-9 min-w-0 max-w-full rounded-lg border border-[var(--line-strong)] bg-white px-2.5 pr-6 text-[13px] font-medium leading-normal text-[var(--ink)] focus:border-[var(--brand-deep)] focus:outline-none"
-                    >
-                      <option value="popular">Популярные</option>
-                      <option value="price_asc">Дешевле</option>
-                      <option value="price_desc">Дороже</option>
-                      <option value="rating">По рейтингу</option>
-                      <option value="discount">По скидке</option>
-                    </select>
-                  </label>
+                      options={[
+                        { value: 'popular', label: 'Популярные' },
+                        { value: 'price_asc', label: 'Дешевле' },
+                        { value: 'price_desc', label: 'Дороже' },
+                        { value: 'rating', label: 'По рейтингу' },
+                        { value: 'discount', label: 'По скидке' },
+                      ]}
+                    />
+                  </div>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1 rounded-lg bg-[var(--bg)] p-1" role="group" aria-label="Вид списка">

@@ -5,6 +5,7 @@ import { PRODUCTS } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import type { CustomerType, DeliveryMethod, Order, PaymentMethod } from '../types';
 import { calcVat22, downloadOrderDocument, formatRub } from '../utils/format';
+import { SelectMenu } from './SelectMenu';
 
 export function CheckoutView() {
   const {
@@ -293,18 +294,21 @@ export function CheckoutView() {
                 <label className="mb-2 block text-[13px] font-medium text-[var(--ink-secondary)]">
                   Реквизиты организации для счёта и УПД
                 </label>
-                <select
+                <SelectMenu
                   value={companyId}
-                  onChange={(e) => setCompanyId(e.target.value)}
-                  className="h-10 w-full rounded-lg border border-[var(--line-strong)] bg-white px-3 text-[14px] focus:border-[var(--brand-deep)] focus:outline-none"
-                >
-                  {companies.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name} (ИНН {c.inn})
-                    </option>
-                  ))}
-                  <option value="custom">Указать новую организацию</option>
-                </select>
+                  onChange={setCompanyId}
+                  ariaLabel="Реквизиты организации для счёта и УПД"
+                  fullWidth
+                  heightClass="h-10"
+                  options={[
+                    ...companies.map((c) => ({
+                      value: c.id,
+                      label: c.name,
+                      sublabel: `ИНН ${c.inn}${c.kpp ? `, КПП ${c.kpp}` : ''}`,
+                    })),
+                    { value: 'custom', label: 'Указать новую организацию' },
+                  ]}
+                />
                 {companyId === 'custom' && (
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     <input
