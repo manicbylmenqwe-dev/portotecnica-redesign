@@ -69,8 +69,8 @@ export function SelectMenu({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`ui-btn flex items-center justify-between gap-2.5 rounded-lg border bg-white px-3 text-left text-[13px] font-medium text-[var(--ink)] ${heightClass} ${
-          fullWidth ? 'w-full' : 'min-w-[140px] max-w-full'
+        className={`ui-btn flex items-center justify-between gap-1.5 sm:gap-2.5 rounded-lg border bg-white px-2.5 sm:px-3 text-left text-[13px] font-medium text-[var(--ink)] ${heightClass} ${
+          fullWidth ? 'w-full' : 'min-w-[120px] sm:min-w-[140px] max-w-full'
         } ${
           open
             ? 'border-[var(--brand-deep)] ring-2 ring-[var(--brand-soft)]'
